@@ -1,0 +1,12 @@
+CSNG Wiki
+=========
+
+`Friday Projects <https://github.com/ioam/CSNG/wiki/Friday-projects>`_ : Miscellaneous work for jlstevens and philippjfr
+
+`Generating notebook tests <https://github.com/ioam/CSNG/wiki/Generating-notebook-tests>`_: Updating the test data for a new or existing notebook
+
+`PyCharm License <https://github.com/ioam/CSNG/wiki/PyCharm-Professional-License>`_ : PyCharm professional license for IOAM.
+
+`Wishlist <https://github.com/ioam/CSNG/wiki/Wishlist>`_ : Things that we would like but don't currently have time for
+
+`Notes <https://github.com/ioam/CSNG/wiki/Notes>`_ : Things that have changed that might otherwise be forgotten.

@@ -1,0 +1,51 @@
+
+Tree Operation solutions (TODO)
+===============================
+
+* The search method of Operation should probably support fuzzy matching.
+
+* We've decided NOT to merge the output of the TreeOperation with the input.
+
+
+TreeOperation issues
+=====================
+
+* Often need an element by dimension properties (e.g is cyclic, has a defined range etc).
+
+* Difficult to customize output value/labels (and hard to know exactly what is a correct default).
+
+* What to do with ambiguous inputs? E.g. PinwheelDensityAnalysis with OR *and* DRPref and some Pinwheels (for OR, or DR?).
+
+
+Pipeline Future work
+====================
+
+* Chaining should definitely be possible (as should supplying input explicitly) but operations should be refactored so that *mandatory* dependencies (not optional dependencies) are enforced. E.g
+
+```
+PinwheelAnalysis        (pref input only)
+HypercolumnAnalysis     (pref input only)
+PinwheelDensityAnalysis (*needs* power spectrum AND pinwheels 
+                       - which can be computed from pref only)
+```
+
+* Tension between searching for already available input versus (re)computation: i.e chaining. 
+
+* Problems with chaining, what if there were two ways of computing pinwheels slightly differently, which one gets used internally? How to customize this?
+
+* Fixed number of inputs to _process that must be satisfied. _process would presumably be supplied with EXACTLY what it needs and no fluff.
+
+* Maybe just like ElementOperations - instead of element operations, the TreeOperation base class finds suitable inputs across the tree.
+
+* Suggestion:
+
+```
+inputs = param.List([], doc=""List of matches for the inputs.
+
+    E.g. ['Matrix.FFTPower', 'Points.Pinwheels'].
+
+    Input 1: Polar FFTPowerSpectrum of cyclic map.
+    Input 2: Pinwheel singularities of the cyclic map.)""")
+```
+
+* Customizable production rules for chaining, a little bit like Compositor. I.e. a recipe to produce the input elements mentioned above.
