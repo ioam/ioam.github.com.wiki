@@ -27,6 +27,8 @@ Allows this to be set:
 Wishlist
 ========
 
+* HoloMap should support dictionary keys (cast to tuple keys in the constructor).
+
 * The opts cell magic could look across `line` and `cell` to support:
 
 ```python
