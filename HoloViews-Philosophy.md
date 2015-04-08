@@ -28,21 +28,23 @@ Representation is everything
 ============================
 
 In themselves, bytes on disk or in memory have no intrinsic value. In order to work with
-any data, you need a handle on it, some way of viewing it if you are to ever find
-out what those bytes represent. Invariably this means presenting something on a screen,
-whether as a simple string or as a complex visualization.
+any data, you need a handle on it. Without *some* way of viewing your data you won't
+know what those bytes represent or even that they exist. Invariably this means
+rendering something to screen, whether a simple string (e.g a filename) or
+ a complex visualization.
 
-As a simple illustration, the only reason you may be aware of a file on disk 
-is because you have rendered a filename string to screen. Alternatively, the quickest way
-to learn about what a Python variable in memory corresponds to (say the variable `a`) 
-is to examine its printed representation, rendered to screen:
+To illustrate, the only reason you may be aware of a file on disk is because
+the filename may be rendered to screen. Or as an alternative example, the easiest way
+to learn about a Python variable (the variable `a`, for instance) is to examine
+its printed representation, rendered to screen by the Python interpreter:
 
 ```python
 >>> a
 array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 ```
 
-What you are looking at isn't the array itself but an impoverished representation of it. This can be illustrated as follows:
+What you are looking at isn't the array itself but an impoverished, textual representation of it. 
+This can be illustrated as follows:
 
 ```python
 >>> np.set_printoptions(threshold=3)
@@ -50,33 +52,35 @@ What you are looking at isn't the array itself but an impoverished representatio
 array([0, 1, 2, ..., 7, 8, 9])
 ```
 
-The purpose of this representation is not necessarily to allow us to recreate
-array `a` but to give us some idea of how it is structured and what it contains.
-What we need is enough information to be able to work with this data productively.
+The purpose of this textual representation is not necessarily to allow us to recreate
+array `a` but to give us an idea of how it is structured and some idea regarding
+ what it contains. What we need is enough information to be able to work with 
+this data productively.
 
 The key point here is that for this simple data structure, we don't think of the 
-printed representation as a 'visualization' of `a` even though a string
-has been rendered to screen. For simple literals, we don't normally consider
-the visual representation of the data separate from the data itself.
-It is natural (although incorrect on a technical level) to think of the 
-printed representation *as* the data.
+printed textual representation as a 'visualization' of `a` even though there is
+an involved process rendering the chosen string to screen. For simple literals,
+we don't normally consider the visual representation of the data as a 'visualization'
+that exists separately from the data itself. It is natural to think of the 
+textual representation *as* the data, not as a visualization of it.
 
 This is what HoloViews is trying to achieve for more complex data structures.
 
-Note that even in our trivial example of printing the array `a`, the pipeline model of
-``acquisition -> processing-> visualization`` is applicable. You need to find a pointer to 
-the array in memory ('acquisition'), you need to iterate over it and build a 
-string representation ('processing' in the ``__repr__``) and then you need to render your
-string to screen ('visualization'). The reason we don't think of this simple example as
-a 'visualization' or 'rendering' task is that the process is transparently handled for
-us and occurs nearly instantaneously. The speed and ease with which this link is made is why
-we can think of the string ``array([0, 1, 2, ..., 7, 8, 9])`` as `a`.
+Note that even in our trivial example of printing the array `a`, the pipeline model 
+(``acquisition -> processing-> visualization``) is in fact applicable. You need a pointer 
+to the relevant array in memory ('acquisition'), you need to iterate over it and build a 
+string representation (the 'processing' stage occurs in the ``__repr__`` method) and then
+you need to render your string to screen ('visualization'). The reason we don't think of
+this simple example as either a 'visualization' or 'rendering' task is this process happens
+so transparently and quickly that we don't notice it as such. The speed and ease with which 
+the link is made between the representation and the data itself is why we can think of
+the string ``array([0, 1, 2, ..., 7, 8, 9])`` in some ways as being `a`.
 
 Visualization is representation
 ===============================
 
-For more complex data, the connection between the data and its representation 
-is typically broken:
+Unfortunately, for more complex data, the connection between the data 
+and its represented form is typically broken:
 
 ```python
 from matplotlib import pyplot as plt
@@ -84,15 +88,20 @@ plt.imshow(np.random.rand(10,10))
 <matplotlib.image.AxesImage at 0x7f357beade10>
 ```
 
-We now have an ``AxesImage`` object (or more typically a ``Figure`` object) that is *not* 
-our data and is *no substitute for it*. Before matplotlib version 1.0, it wasn't even possible to
-pickle figure objects. Even if you were supplied an unpickled figure object say, this would
-be no substitute for the actual data. This isn't a fault of matplotlib per say, and more an issue with
-the model of having a visualization process distinct from the data itself.
+We now have an ``AxesImage`` object (or more typically a ``Figure`` object) that is clearly *not* 
+the data and is *no substitute for it*. Before matplotlib version 1.0, it wasn't even possible to
+pickle figure objects. Even if you were supplied an unpickled figure object, this would
+be no good for further processing and analysis: you want the original data. It isn't a
+fault particular to matplotlib, instead this is an issue with how visualization
+is consider distinct from the data itself. 
 
-HoloViews, in contrast, re-establishes the connection between the data and its visual representation.
-By supplying metadata about the *semantics* of your data, the visualization comes for free, transparently
-and in the background, just as when we printed the array `a`. To illustrate:
+Fundamentally, there is no real difference between a textual representation and a rich animation or 
+plot: although the latter have a richer set of display options and probably takes longer to generate, 
+both these types of representations are summaries *about* the data and not the data itself. We are 
+generally happy with how Python automatically uses the textual output of ``__repr__`` to denote the
+object itself so wouldn't a richer display  (a ``Curve`` or a ``Raster`` say) be even more useful?
+
+HoloViews aims to re-establishes the connection between the data and its visual representation in this way. By supplying metadata about the *semantics* of your data, the visualization comes for free, transparently and in the background, just as when we printed the array `a`. To illustrate:
 
 ```python
 >>> from holoviews import Image
@@ -103,15 +112,17 @@ True
 ```
 
 When you look at an the Image `im` in an IPython notebook, you are looking
-at an (impoverished) rendering of your data. But you are not looking at
-something separate from your data - you are looking at your *actual* data. 
+at an (impoverished) rendering of your data although this is far less impoverished
+then the text representation and far more useful. With HoloViews, the visualization is used
+to denote the data instead of being divorced from it. You are looking at your *actual* data. 
 
-This is what we mean when we say that HoloViews is a new way of working with your data.
-Artificial, unnecessary distinctions that have been introduced
- (mainly for historical reasons) when dealing with more complex data
-structures are dissolved once more. This restores an older, better way of
-working with your data where representation and the data itself remain intertwined.
+This is why working with HoloViews is different from working with a plotting
+library that treats visualization as some superficial addition to the core 
+process. There are always difficult decisions to make regarding the representation
+of your data that must be addressed in some way, whether or not you treat visualization 
+as a separate concern. The philosophy behind HoloViews is to enrich your data, to enable
+your data to present and express itself with a more useful, more powerful visual language.
+As a consequence, HoloViews lets you work with your data in more natural way, where
+representation and data remain intertwined.
 
-The face presented to you is no longer some foreign, hollow mask to
-be promptly discarded. What you see, is an adjustable reflection, one
-of the many face of your actual data.
+HoloViews is a flexible, adjustable mirror that allows your data to present one of many faces.
