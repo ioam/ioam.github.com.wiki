@@ -4,7 +4,7 @@ HoloViews isn't a plotting library and it isn't an analysis library. It could be
  a 'visualization library' which, although partially correct, fails to convey the core idea. 
 Calling HoloViews a 'visualization library' also undersell the core concept. 
 
-This issue is because HoloViews defies easy categorization: it is a different and fundamentally more powerful way of working with data. This isn't because HoloViews is fundamentally a radically new idea but because HoloViews extends the way we think about simple data types (e.g scalar and string literals)
+This issue is because HoloViews defies easy categorization: it is a different and fundamentally more powerful way of working with data. This isn't because HoloViews is some radically new idea but because it  extends the way we think and work with simple data types (e.g scalar and string literals)
 to the sorts of data relevant to research.
 
 The classic model
@@ -21,9 +21,8 @@ The process of either plotting or visualizing data has historically been seen as
 
 Although more interactive workflows as exemplified by the IPython Notebook are becoming
 more common, these artificial distinctions persist. Fundamentally, the philosophy
-behind HoloViews is that data without a visualization is meaningless, and that 
-a visualization that does not contain the corresponding data is impoverished and unsuitable
-for use in research.
+behind HoloViews is that data without some corresponding visualization has no meaningful semantics,
+ and that a visualization that does not also include the corresponding raw data is both impoverished and unsuitable for research work.
 
 Representation is everything
 ============================
