@@ -51,7 +51,7 @@ image.relabel(group='Foo') * curve.relabel(group='Foo')
 
 * Select *any* column for Tabular types [Priority, Easy] 
 
-* 'Error Bars' element (call it ``Spread``) for stream-style plots. [Priority, Easy]
+* `Error` element (error bars) and ``Band`` for stream-style plots. [Priority, Easy]
 
 * Check that the pickles for notebooks on the release version can be loaded without problems.
 
