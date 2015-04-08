@@ -2,7 +2,7 @@ It is quite difficult to express what HoloViews is to newcomers.
 
 HoloViews isn't a plotting library and it isn't an analysis library. It could be called
  a 'visualization library' which, although partially correct, fails to convey the core idea. 
-Calling HoloViews a 'visualization library' undersell the core concept. 
+Calling HoloViews a 'visualization library' also undersell the core concept. 
 
 This issue is because HoloViews defies easy categorization: it is a different and fundamentally more powerful way of working with data. This isn't because HoloViews is fundamentally a radically new idea but because HoloViews extends the way we think about simple data types (e.g scalar and string literals)
 to the sorts of data relevant to research.
