@@ -125,4 +125,5 @@ your data to present and express itself with a more useful, more powerful visual
 As a consequence, HoloViews lets you work with your data in more natural way, where
 representation and data remain intertwined.
 
-HoloViews is a flexible, adjustable mirror that allows your data to present one of many faces.
+HoloViews is a flexible, adjustable mirror that allows your data to present itself. Where you data
+has unaccountably many different faces for you to explore.
