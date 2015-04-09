@@ -24,3 +24,10 @@ Temporary hack to add includes such that cffi can find them, file ``scikits-cuda
                          library_dirs=['/usr/local/cuda/lib64/',
                                        '/opt/cuda/lib64/'])
 ```
+
+To get weights from the GPU into CF form:
+
+```python
+lgnon = topo.sim.V1.LGNOnAfferent.weights_gpu.todense().get()
+Image(lgnon[1296, :].reshape(60,60))
+```
