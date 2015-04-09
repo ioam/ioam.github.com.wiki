@@ -14,3 +14,11 @@ Having added CUDA to the path we can install the Python dependencies:
 pip install scipy pycuda cffi
 pip install https://github.com/lebedov/scikits.cuda/tree/cffi
 ```
+
+Temporary hack to add includes such that cffi can find them, file ``scikits-cuda/cuda/_cusparse_cffi_autogen.py``
+
+```python
+    ffi_lib = ffi.verify(__verify_scr, libraries=['cusparse'],
+                         include_dirs=['/usr/local/cuda/include', '/opt/cuda/include'],
+                         library_dirs=['/usr/local/cuda/lib64/', '/opt/cuda/lib64/'])
+```
