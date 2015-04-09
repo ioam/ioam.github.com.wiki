@@ -19,6 +19,8 @@ Temporary hack to add includes such that cffi can find them, file ``scikits-cuda
 
 ```python
     ffi_lib = ffi.verify(__verify_scr, libraries=['cusparse'],
-                         include_dirs=['/usr/local/cuda/include', '/opt/cuda/include'],
-                         library_dirs=['/usr/local/cuda/lib64/', '/opt/cuda/lib64/'])
+                         include_dirs=['/usr/local/cuda/include',
+                                       '/opt/cuda/include'],
+                         library_dirs=['/usr/local/cuda/lib64/',
+                                       '/opt/cuda/lib64/'])
 ```
