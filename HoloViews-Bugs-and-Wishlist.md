@@ -27,6 +27,8 @@ Allows this to be set:
 Wishlist
 ========
 
+* ``{+axiswise[key]}`` or ``{+axiswise[value]}`` where simple ``{+axiswise}`` is equivalent to ``{+axiswise[key,value]}``. Possible extensions to specify individual dims``{+axiswise['Time', 'Duration']}``.
+
 * HoloMap should support dictionary keys (cast to tuple keys in the constructor).
 
 * The opts cell magic could look across `line` and `cell` to support:
