@@ -21,7 +21,7 @@ Allows this to be set:
 
 * Legends appears *under* curves!
 
-* Using ``extents=(0,0,1,1)`` breaks whereas ``extents=(0.0001,0.001,1,1)`` works (`0` seems to be handled differently for some reason).
+* Using ``extents=(0,0,1,1)`` breaks whereas ``extents=(0.0001,0.001,1,1)`` works (`0` seems to be handled differently for some reason). [PRESUMED FIXED]
 
 
 Wishlist
