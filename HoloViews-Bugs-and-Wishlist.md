@@ -55,6 +55,8 @@ image.relabel(group='Foo') * curve.relabel(group='Foo')
 
 * `Error` element (error bars) and ``Band`` for stream-style plots. [Priority, Easy]
 
+* ``PieChart`` Element.
+
 * Check that the pickles for notebooks on the release version can be loaded without problems.
 
 * JL: Fix obscure bug when compositors (undocumented!) are used with ``%%opts`` [PRIORITY]
