@@ -27,6 +27,8 @@ Allows this to be set:
 Wishlist
 ========
 
+* New commit means plot options can be changed per element in a HoloMap (e.g azimuth in a 3D plot). This is really cool but style options are tricker to support. The way it could work is if there was a mixin class ``HandleUpdaters`` that is mixed-in with the ``Plot`` baseclass. This would look up the style options declared on the Plot and dispatch to the appropriate style-update handler is the style options change across frame updates.
+
 * ``{+axiswise[key]}`` or ``{+axiswise[value]}`` where simple ``{+axiswise}`` is equivalent to ``{+axiswise[key,value]}``. Possible extensions to specify individual dims``{+axiswise['Time', 'Duration']}``.
 
 * HoloMap should support dictionary keys (cast to tuple keys in the constructor).
