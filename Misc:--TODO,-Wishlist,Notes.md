@@ -12,6 +12,18 @@ Buildbot
 * Update Topographica tests
 
 
+Notes
+=====
+
+* ``%load_ext`` on doozy has been hacked to suppress the annoying reload messages.
+
+* ``TemporalScatter`` using 'name' in Image (wrong!)
+
+
+TODO
+====
+
+
 Things to do given sufficient money and/or time:
 
 * Implement Von Der Malsburg's model (does it end up with crystal structure?)
